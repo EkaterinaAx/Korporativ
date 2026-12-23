@@ -1,310 +1,177 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b25">
-  <meta name="description" content="НОВОГОДНИЙ БЕСПРЕДЕЛ 2027 — интерактивная корпоративная викторина.">
-  <title>НОВОГОДНИЙ БЕСПРЕДЕЛ 2027</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17112f">
+  <meta name="description" content="Библиотечный беспредел 2027 — новогодняя викторина для библиотекарей!">
+  <title>Библиотечный беспредел 2027 📚</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
-  <div class="snow" aria-hidden="true"></div>
-  <div class="lights" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i><i></i>
-    <i></i><i></i><i></i><i></i><i></i><i></i>
-  </div>
 
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#">
-        <span class="brand-mark">🎄</span>
-        <span>НОВОГОДНИЙ<br><b>БЕСПРЕДЕЛ 2027</b></span>
-      </a>
-      <div class="top-actions">
-        <button class="icon-btn" id="soundToggle">🔊</button>
-        <label class="volume-wrap">
-          🔉 <input id="volume" type="range"
-            min="0" max="1" step=".05" value=".45">
-        </label>
-        <button class="icon-btn" id="fullscreenBtn">⛶</button>
-        <button class="icon-btn" id="hostToggle">🎛️</button>
+  <div id="snow" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- СТАРТОВЫЙ ЭКРАН -->
+
+    <section class="screen active" id="startScreen">
+
+      <div class="top-decoration">📚 🎄 📖 🎅 📚</div>
+
+      <div class="year">2027</div>
+
+      <h1 class="main-title">
+        БИБЛИОТЕЧНЫЙ
+        <span>БЕСПРЕДЕЛ!</span>
+      </h1>
+
+      <p class="subtitle">
+        Книги всё помнят.<br>
+        Библиотекари — почти всё.<br>
+        Особенно кто не вернул журнал!
+      </p>
+
+      <div class="book-decoration">
+        📚 📕 📗 📘 📙
       </div>
-    </header>
 
-    <main>
-      <!-- СТАРТОВЫЙ ЭКРАН -->
-      <section id="startScreen" class="screen start-screen active">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="pulse-dot"></span>
-            КОРПОРАТИВНОЕ ШОУ • СЕЗОН 2027
-          </div>
+      <div class="intro-card">
+        <p>🎯 20 библиотечных испытаний</p>
+        <p>😂 20 поводов посмеяться</p>
+        <p>🧠 80 вариантов ответа</p>
+        <p>🥂 100% новогоднего настроения</p>
+      </div>
 
-          <h1>НОВОГОДНИЙ<br><em>БЕСПРЕДЕЛ</em><sup>®</sup></h1>
+      <button class="primary-button" id="startButton">
+        🎄 НАЧАТЬ БИБЛИОТЕЧНЫЙ БЕСПРЕДЕЛ!
+      </button>
 
-          <p class="subtitle">
-            Мозг ушёл на каникулы. Остались только шампанское и интуиция!
-          </p>
+      <p class="small-note">
+        Внимание! Все совпадения с реальными библиотекарями не случайны.
+      </p>
 
-          <div class="warning-card">
-            <div class="warning-icon">🚨</div>
-            <div>
-              <strong>ВНИМАНИЕ! ВНИМАНИЕ!</strong>
-              <p>Начинается главная интеллектуальная катастрофа уходящего года!</p>
-            </div>
-          </div>
+    </section>
 
-          <div class="hero-facts">
-            <span>❄ 20 вопросов</span>
-            <span>🤯 0 гарантий адекватности</span>
-            <span>🎉 100% безумия</span>
-          </div>
+    <!-- ЭКРАН ВОПРОСОВ -->
 
-          <button class="primary-btn start-btn" id="startBtn">
-            <span>🎅</span>
-            НАЧАТЬ ПРАЗДНИЧНЫЙ БЕСПРЕДЕЛ
-            <b>→</b>
-          </button>
+    <section class="screen" id="quizScreen">
 
-          <p class="tiny-note">
-            Для ведущего: ответы звучат вслух — кнопки нажимает только ведущий.
-          </p>
+      <header class="quiz-header">
+
+        <div class="header-title">
+          📚 БИБЛИОТЕЧНЫЙ БЕСПРЕДЕЛ — 2027
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="big-tree">🎄</div>
-          <div class="santa">🎅</div>
-          <div class="gift gift-one">🎁</div>
-          <div class="gift gift-two">🎁</div>
-          <div class="snowman">⛄</div>
-          <div class="deer">🦌</div>
-          <div class="spark spark-a">✦</div>
-          <div class="spark spark-b">✧</div>
-          <div class="art-caption">
-            ПЛАН НА ВЕЧЕР:<br>
-            <b>ВЫЖИТЬ И ПОБЕДИТЬ</b>
-          </div>
-        </div>
-      </section>
-
-      <!-- ИГРОВОЙ ЭКРАН -->
-      <section id="gameScreen" class="screen game-screen">
-        <div class="game-heading">
-          <div>
-            <div class="eyebrow">
-              <span class="pulse-dot"></span>
-              ИНТЕЛЛЕКТУАЛЬНОЕ ПРОИСШЕСТВИЕ
-            </div>
-            <h2>ВОПРОС <span id="questionNumber">01</span>
-              <small> / 20</small>
-            </h2>
-          </div>
-
-          <div class="score-pill">
-            <span>🏆</span>
-            <div>
-              <small>ПРАВИЛЬНЫХ</small>
-              <b id="score">0</b>
-            </div>
-          </div>
+        <div class="progress-info">
+          <span id="questionCounter">ВОПРОС 1 ИЗ 20</span>
+          <span id="scoreCounter">⭐ 0 правильных</span>
         </div>
 
         <div class="progress-track">
-          <div id="progressBar" class="progress-fill"></div>
+          <div class="progress-fill" id="progressBar"></div>
         </div>
 
-        <div class="question-layout">
-          <div class="question-main">
-            <div class="category-row">
-              <span class="category-tag" id="category"></span>
-              <span class="question-status" id="questionStatus">
-                ВЫБИРАЕМ ОТВЕТ
-              </span>
-            </div>
+      </header>
 
-            <h3 id="questionText"></h3>
+      <article class="question-card">
 
-            <div id="answers" class="answers"></div>
-
-            <div id="feedback" class="feedback" aria-live="polite" hidden>
-              <div class="feedback-icon" id="feedbackIcon">🎉</div>
-              <div>
-                <strong id="feedbackTitle"></strong>
-                <p id="feedbackComment"></p>
-              </div>
-            </div>
-
-            <div class="game-controls">
-              <button class="secondary-btn" id="prevBtn">
-                ← Назад
-              </button>
-
-              <div class="control-center">
-                <button class="ghost-btn" id="revealBtn">
-                  👀 Показать правильный ответ
-                </button>
-                <button class="secondary-btn" id="skipBtn">
-                  Пропустить ↷
-                </button>
-              </div>
-
-              <button class="primary-btn next-btn" id="nextBtn">
-                Следующий вопрос →
-              </button>
-            </div>
-          </div>
-
-          <aside class="game-aside">
-            <div class="timer-card">
-              <div class="timer-top">
-                <span>⏱ ВРЕМЯ НА ОТВЕТ</span>
-                <span id="timerLabel">20 СЕК</span>
-              </div>
-
-              <div class="timer-number" id="timer">20</div>
-
-              <div class="timer-track">
-                <div id="timerBar"></div>
-              </div>
-
-              <button class="pause-btn" id="pauseBtn">
-                Ⅱ ПАУЗА
-              </button>
-            </div>
-
-            <div class="mascot-card">
-              <div class="mascot">🧑‍🎄</div>
-              <b>ДЕД МОРОЗ СЛЕДИТ</b>
-              <p>
-                Он всё записывает. Особенно кто сказал
-                «я не буду танцевать».
-              </p>
-            </div>
-
-            <div class="mini-stats">
-              <div>
-                <span>🎯</span>
-                <b id="answeredCount">0</b>
-                <small>ОТВЕЧЕНО</small>
-              </div>
-              <div>
-                <span>✨</span>
-                <b id="remainingCount">20</b>
-                <small>ОСТАЛОСЬ</small>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- ФИНАЛЬНЫЙ ЭКРАН -->
-      <section id="finalScreen" class="screen final-screen">
-        <div class="final-confetti">🎊 ✨ 🎉 ❄️ 🎁 ✨ 🎊</div>
-        <div class="final-badge">🏆</div>
-
-        <div class="eyebrow">
-          МИССИЯ ВЫПОЛНЕНА • МОЖНО ВЫДЫХАТЬ
+        <div class="question-number" id="questionNumber">
+          ВОПРОС №1
         </div>
 
-        <h2>ПОЗДРАВЛЯЕМ!<br><em>ВЫ ВЫЖИЛИ!</em></h2>
+        <h2 class="question-category" id="questionCategory"></h2>
 
-        <p class="subtitle">
-          Ваш мозг прошёл 20 испытаний и официально заслужил новогодний отпуск!
-        </p>
+        <h3 class="question-text" id="questionText"></h3>
 
-        <div class="results-grid">
-          <div>
-            <strong id="finalScore">0</strong>
-            <span>БАЛЛОВ</span>
-          </div>
-          <div>
-            <strong id="finalPercent">0%</strong>
-            <span>ТОЧНОСТЬ</span>
-          </div>
-          <div>
-            <strong id="finalAnswered">20</strong>
-            <span>ВОПРОСОВ</span>
-          </div>
+        <div class="answers" id="answersContainer"></div>
+
+        <div class="feedback hidden" id="feedback">
+
+          <div class="feedback-title" id="feedbackTitle"></div>
+
+          <p id="feedbackComment"></p>
+
         </div>
 
-        <div class="rank-card">
-          <span>ВАШЕ ЗВАНИЕ</span>
-          <h3 id="rankTitle"></h3>
-          <p id="rankText"></p>
+        <button class="primary-button next-button hidden" id="nextButton">
+          СЛЕДУЮЩИЙ ВОПРОС →
+        </button>
+
+      </article>
+
+      <p class="bottom-note">
+        📖 Тишина в библиотеке закончилась. Начался корпоратив!
+      </p>
+
+    </section>
+
+    <!-- ФИНАЛ -->
+
+    <section class="screen" id="finalScreen">
+
+      <div class="final-decoration">🎉 📚 🎄 🥂 🎁</div>
+
+      <div class="final-year">2027</div>
+
+      <h1 class="final-title">
+        ПОЗДРАВЛЯЕМ!
+        <span>КНИЖНЫЙ БЕСПРЕДЕЛ ПРЕОДОЛЕН!</span>
+      </h1>
+
+      <p class="final-subtitle">
+        Вы прошли 20 библиотечных испытаний.
+        Даже электронный каталог вами гордится!
+      </p>
+
+      <div class="result-card">
+
+        <div class="result-label">ВАШ РЕЗУЛЬТАТ</div>
+
+        <div class="result-score">
+          <span id="finalScore">0</span>
+          <small>/ 20</small>
         </div>
 
-        <div class="final-actions">
-          <button class="primary-btn" id="restartBtn">
-            🎉 ПРОЙТИ ЕЩЁ РАЗ
-          </button>
-          <button class="secondary-btn" id="happyBtn">
-            🎄 С НОВЫМ ГОДОМ!
-          </button>
-        </div>
-      </section>
-    </main>
+        <div class="result-percent" id="finalPercent">0%</div>
 
-    <footer>
-      <span>❄️ СОЗДАНО ДЛЯ ПРАЗДНИЧНОГО ХАОСА</span>
-      <span>20 ВОПРОСОВ • 1 ВЕДУЩИЙ • БЕСКОНЕЧНО ВЕСЕЛЬЯ</span>
-    </footer>
-  </div>
+        <div class="result-message" id="resultMessage"></div>
 
-  <!-- ПАНЕЛЬ ВЕДУЩЕГО -->
-  <div id="hostPanel" class="host-panel" aria-hidden="true">
-    <div class="host-header">
-      <div><span>🎛️</span><b>ПУЛЬТ ВЕДУЩЕГО</b></div>
-      <button id="closeHost" class="close-btn">×</button>
-    </div>
-
-    <p class="host-hint">
-      Секретная зона. Участникам не показывать —
-      они и так подозрительные.
-    </p>
-
-    <div class="host-section">
-      <label for="jumpQuestion">Перейти к вопросу</label>
-      <div class="host-inline">
-        <select id="jumpQuestion"></select>
-        <button id="jumpBtn" class="small-btn">Перейти</button>
       </div>
-    </div>
 
-    <div class="host-section">
-      <label for="timerDuration">Длительность таймера (сек.)</label>
-      <div class="host-inline">
-        <input id="timerDuration" type="number" min="5" max="120" value="20">
-        <button id="applyTimer" class="small-btn">Применить</button>
+      <div class="final-wish">
+        ❤️ Пусть в новом году книги находятся,
+        читатели возвращают их вовремя,
+        отчёты заполняются сами,
+        компьютеры не зависают,
+        а в коллективе всегда царят дружба,
+        радость и хорошее настроение!
       </div>
-    </div>
 
-    <div class="host-section">
-      <label>Ручная корректировка счёта</label>
-      <div class="host-inline">
-        <button id="minusPoint" class="small-btn danger">−1 балл</button>
-        <button id="plusPoint" class="small-btn">+1 балл</button>
-      </div>
-    </div>
+      <button class="primary-button" id="restartButton">
+        🔄 ПРОЙТИ ЕЩЁ РАЗ
+      </button>
 
-    <div class="host-grid">
-      <button id="hostPause" class="host-action">Ⅱ Пауза / продолжить</button>
-      <button id="hostReveal" class="host-action">👀 Показать ответ</button>
-      <button id="hostSkip" class="host-action">↷ Пропустить</button>
-      <button id="hostReset" class="host-action danger">↻ Сбросить игру</button>
-    </div>
+      <button class="share-button" id="shareButton">
+        🎉 ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ
+      </button>
 
-    <div class="host-footer">
-      ← / → — вопросы, 1–4 — ответ, Space — пауза,
-      R — раскрыть, H — пульт, F — полный экран.
-    </div>
-  </div>
+      <p class="small-note">
+        С Новым годом, дорогие хранители книжных сокровищ!
+      </p>
 
-  <div id="toast" class="toast" role="status"></div>
+    </section>
 
-  <script src="script.js"></script>
+  </main>
+
 </body>
 </html>
